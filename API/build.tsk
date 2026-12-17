@@ -1,0 +1,15 @@
+echo "Clean project workspace"
+REMOVE bin
+REMOVE obj
+
+EXITIF $ACTION clean
+
+echo "Verify dependencies explicitly (from dotnet 2.0 this is optional)"
+dotnet restore
+
+echo "Publish the Kestrel application for Linux"
+dotnet publish --configuration release
+
+echo "Create package file for retention and auto-extraction (ADD) into runtime image"
+cd bin/release/net10.0/publish
+tar -zcvf $WORKSPACE/api.tar.gz .
