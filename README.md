@@ -7,5 +7,5 @@ Repository automation is configured with:
 
 - CI build, test and lint (`dotnet format`)
 - GitHub CodeQL static analysis
-- Trivy vulnerability and secret scan
+- OSS secret scan (Gitleaks)
 - Dependabot updates for NuGet and GitHub Actions
